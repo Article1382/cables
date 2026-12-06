@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f5c73">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f5c73%27/%3E%3Cpath d=%27M6 16h20M6 11h20M6 21h20%27 stroke=%27%23fff%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<title>Sections de câbles</title>
+<style>
+:root{--bg:#f2f4f3;--card:#fff;--ink:#14211f;--mut:#5a6b68;--line:#d3dcda;--acc:#0f5c73;--accink:#fff;--ok:#1b7a43;--warn:#b45309;--bad:#b42318;--chip:#e3ebe9}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1716;--card:#18231f;--ink:#e6efed;--mut:#98aaa6;--line:#2b3b37;--acc:#5cc3de;--accink:#06222b;--ok:#5fd08a;--warn:#f0a050;--bad:#ff8a7a;--chip:#22322e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+header{padding:14px 16px 4px}
+h1{font-size:20px;margin:0}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+main{padding:8px 12px;max-width:640px;margin:0 auto}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chips button{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:20px;padding:8px 14px;min-height:40px}
+.seg button.on,.chips button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.res{border-left:5px solid var(--acc)}
+.big{font-size:38px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;font-weight:500;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:0}
+.kv b{font-variant-numeric:tabular-nums;text-align:right}
+.w{color:var(--warn)}.b{color:var(--bad)}.g{color:var(--ok)}
+.note{font-size:12.5px;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.chips button{white-space:nowrap;padding:6px 12px;min-height:36px}
+.cab h3{margin:0 0 2px;font-size:16px}
+.cab .t{font-size:12px;color:var(--mut)}
+.cab p{margin:6px 0 0;font-size:14px}
+.avoid{border-left:3px solid var(--bad);padding-left:8px;color:var(--ink)}
+.avoid b{color:var(--bad)}
+.tag{display:inline-block;font-size:11px;background:var(--chip);border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;color:var(--mut)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;font:inherit;font-size:14px;color:var(--mut);background:none;border:0;padding:14px 4px;min-height:52px}
+nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Sections de câbles</h1><p>Aide-mémoire 100 % local, sans réseau · cuivre / aluminium</p></header>
+<main>
+
+<section id="calc" class="on">
+ <div class="card">
+  <label>Courant</label>
+  <div class="seg" id="typ">
+   <button data-v="dc" class="on">Continu (DC)</button><button data-v="mono">Mono AC</button><button data-v="tri">Triphasé</button>
+  </div>
+  <div class="row">
+   <div><label for="I">Intensité I (A)</label><input id="I" type="number" inputmode="decimal" value="16"></div>
+   <div><label for="U">Tension U (V)</label><input id="U" type="number" inputmode="decimal" value="12"></div>
+  </div>
+  <div class="row">
+   <div><label for="L">Longueur aller (m)</label><input id="L" type="number" inputmode="decimal" value="5"></div>
+   <div><label for="p">Chute max (%)</label><input id="p" type="number" inputmode="decimal" value="3"></div>
+  </div>
+  <div class="row">
+   <div><label for="m">Conducteur</label><select id="m"><option value="cu">Cuivre</option><option value="al">Aluminium</option></select></div>
+   <div><label for="cos">cos φ (AC)</label><input id="cos" type="number" inputmode="decimal" value="0.9" step="0.05"></div>
+  </div>
+  <label for="pose">Pose (câble PVC)</label>
+  <select id="pose"><option value="C">À l'air / sur chemin de câbles / fixé au mur (C)</option><option value="B">Sous conduit, goulotte, encastré (B)</option></select>
+ </div>
+ <div id="out"></div>
+ <p class="note">Longueur = distance aller (le calcul compte déjà l'aller-retour). Résultat indicatif : vérifiez température ambiante, regroupement de câbles et calibre de la protection (In ≤ Iz). Pour une installation fixe en France : NF C 15-100.</p>
+</section>
+
+<section id="cab">
+ <div class="card" style="padding:8px"><input id="q" type="search" placeholder="Rechercher (étamé, blindé, solaire, H07…)"></div>
+ <div class="chips" id="chips"></div>
+ <div id="list"></div>
+</section>
+
+<section id="ref">
+ <div class="card">
+  <b>Courant admissible (cuivre, PVC, 30 °C)</b>
+  <p class="note">Iz en A. 2 conducteurs chargés (DC / mono) ou 3 (triphasé).</p>
+  <table id="tab"></table>
+ </div>
+ <div class="card">
+  <b>Repères</b>
+  <dl>
+   <dt>Cuivre étamé</dt><dd>Cuivre recouvert d'étain : résiste à l'oxydation et à la corrosion (bateau, humidité, sel) et se soude mieux. Un peu plus cher, même conductivité en pratique.</dd>
+   <dt>Blindage</dt><dd>Tresse de cuivre (bonne couverture, souple, pour CEM et variateurs), feuillard aluminium + drain (signal, moins cher, moins robuste). À relier à la terre d'un seul côté pour le signal analogique, des deux côtés en HF/variateur.</dd>
+   <dt>Classes d'âme</dt><dd>1 = rigide (U), 2 = câblée rigide (R), 5 = souple (K, F), 6 = extra-souple (câbles mobiles, silicone).</dd>
+   <dt>Lecture des codes</dt><dd>H = harmonisé, 07 = 450/750 V (05 = 300/500 V), V = PVC, R = caoutchouc, N = néoprène, Z = sans halogène, U/R/K/F = classe d'âme, 2 = 105 °C pour V2.</dd>
+   <dt>Aluminium</dt><dd>Environ 1,6 fois plus résistif : section à augmenter de 1 à 2 tailles. En pratique à partir de 16 mm², bornes adaptées obligatoires.</dd>
+   <dt>Ordres de grandeur (domestique, cuivre)</dt><dd>1,5 mm² : éclairage 10 A · 2,5 mm² : prises 16 A (20 A dédié) · 6 mm² : plaque 32 A · 10 mm² : 40 A.</dd>
+  </dl>
+ </div>
+</section>
+</main>
+<nav>
+ <button data-s="calc" class="on">Calcul</button>
+ <button data-s="cab">Câbles</button>
+ <button data-s="ref">Tableaux</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const S=[0.5,0.75,1,1.5,2.5,4,6,10,16,25,35,50,70,95,120];
+// Iz cuivre PVC, 30 °C : [S, C2, C3, B2, B3]
+const IZ={0.5:[3,3,3,3],0.75:[6,6,6,6],1:[10,10,10,10],
+1.5:[19.5,17.5,17.5,15.5],2.5:[27,24,24,21],4:[36,32,32,28],6:[46,41,41,36],10:[63,57,57,50],
+16:[85,76,76,68],25:[112,96,101,89],35:[138,119,125,110],50:[168,144,151,134],70:[213,184,192,171],95:[258,223,232,207],120:[299,259,269,239]};
+// ordre : C2, C3 (par défaut), B2, B3 -> corrigé ci-dessous
+const AWG=[[20,.52],[18,.82],[16,1.31],[14,2.08],[12,3.31],[10,5.26],[8,8.37],[6,13.3],[4,21.2],[2,33.6],[1,42.4],["1/0",53.5],["2/0",67.4],["3/0",85],["4/0",107]];
+let typ="dc";
+function iz(s,pose,n){
+ const r=IZ[s]; if(s<1.5)return r[0];
+ // r = [C2,B2(2 chargés B),C3,B3] reconstruit
+ const t={C:{2:[19.5,27,36,46,63,85,112,138,168,213,258,299],3:[17.5,24,32,41,57,76,96,119,144,184,223,259]},
+          B:{2:[17.5,24,32,41,57,76,101,125,151,192,232,269],3:[15.5,21,28,36,50,68,89,110,134,171,207,239]}};
+ return t[pose][n][S.indexOf(s)-3];
+}
+function fmt(x,d=2){return Number(x).toFixed(d).replace(".",",")}
+function calc(){
+ const I=+$("#I").value,U=+$("#U").value,L=+$("#L").value,p=+$("#p").value,cos=typ==="dc"?1:(+$("#cos").value||1);
+ const al=$("#m").value==="al",pose=$("#pose").value,n=typ==="tri"?3:2;
+ const out=$("#out");
+ if(!(I>0&&U>0&&L>0&&p>0)){out.innerHTML="";return}
+ const rho=al?0.036:0.0225,k=typ==="tri"?Math.sqrt(3):2;
+ const Sd=k*rho*L*I*cos/(U*p/100);
+ const f=al?0.78:1;
+ let St=null;
+ for(const s of S){ if(al&&s<16)continue; if(iz(s,pose,n)*f>=I){St=s;break} }
+ let Sd_s=S.find(s=>s>=Sd&&!(al&&s<16));
+ let warn="";
+ if(!St){warn="Courant supérieur au tableau (120 mm²) : passer en multiples câbles en parallèle ou consulter la norme."}
+ if(!Sd_s){warn="Section de chute > 120 mm² : augmenter la tension, réduire la longueur ou accepter plus de chute."}
+ const sel=Math.max(St||0,Sd_s||0)||null;
+ const gov=sel&&St&&Sd_s?(Sd_s>St?"la chute de tension":(St>Sd_s?"l'échauffement (courant admissible)":"les deux critères")):"";
+ let h="";
+ if(sel){
+  const du=k*rho*L*I*cos/sel,dp=du/U*100,loss=n*(rho*L/sel)*I*I;
+  const a=AWG.find(x=>x[1]>=sel);
+  const izv=iz(sel,pose,n)*f;
+  h=`<div class="card res"><div class="big">${fmt(sel,sel<1?2:(sel%1?1:0))} <small>mm²</small></div>
+  <div class="note">Imposé par ${gov}. Mini calculé : chute ${fmt(Sd,2)} mm², échauffement ${St?fmt(St,1)+" mm²":"–"}</div>
+  <div style="margin-top:8px">
+  <div class="kv"><span>Chute de tension</span><b class="${dp>p?"b":"g"}">${fmt(du)} V (${fmt(dp,1)} %)</b></div>
+  <div class="kv"><span>Pertes en ligne</span><b>${fmt(loss,1)} W</b></div>
+  <div class="kv"><span>Iz de cette section</span><b>${fmt(izv,0)} A</b></div>
+  <div class="kv"><span>Équivalent AWG (≥)</span><b>${a?a[0]+" ("+a[1]+" mm²)":"–"}</b></div>
+  </div></div>`;
+  if(al&&sel===16&&Sd<16)h+=`<p class="note">Aluminium : minimum 16 mm² retenu.</p>`;
+ }
+ if(warn)h+=`<div class="card w">${warn}</div>`;
+ out.innerHTML=h;
+}
+document.querySelectorAll("#typ button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#typ button").forEach(x=>x.classList.remove("on"));b.classList.add("on");typ=b.dataset.v;
+ $("#cos").disabled=typ==="dc";
+ if(typ==="dc"&&+$("#U").value>50)$("#U").value=12;
+ if(typ==="mono"&&+$("#U").value<100)$("#U").value=230;
+ if(typ==="tri")$("#U").value=400;
+ calc();
+});
+["I","U","L","p","cos","m","pose"].forEach(id=>$("#"+id).addEventListener("input",calc));
+
+// Câbles
+const C=[
+["H07V-U","Fil rigide PVC, 450/750 V, cuivre nu classe 1","Câblage fixe sous conduit ou goulotte, installation domestique et tertiaire. Pas de mouvement.",["puissance"],"1,5 à 10 mm²"],
+["H07V-R","Fil câblé rigide PVC, 450/750 V","Comme le H07V-U pour les grosses sections (16 mm² et plus), plus facile à cintrer.",["puissance"],"6 à 240 mm²"],
+["H07V-K","Fil souple PVC, 450/750 V, classe 5","Câblage d'armoire, tableau, coffret, borniers. Supporte les petits rayons de courbure.",["puissance","souple"],"0,75 à 240 mm²"],
+["H05V-K / H05V2-K","Fil souple fin 300/500 V (V2 : 105 °C)","Câblage interne d'appareils, électronique de puissance, luminaires.",["souple"],"0,5 à 1 mm²"],
+["H05VV-F","Câble souple gainé PVC 300/500 V","Appareils, rallonges et cordons intérieurs, usage domestique. Pas pour l'extérieur durable.",["puissance","souple"],"0,75 à 2,5 mm²"],
+["H07RN-F","Caoutchouc néoprène 450/750 V","Rallonges de chantier, outils, extérieur, huile et abrasion, usage mobile.",["puissance","souple","extérieur"],"1,5 à 25 mm²"],
+["U-1000 R2V","Câble rigide 0,6/1 kV, 2 isolants","Réseau fixe, extérieur, enterré (avec fourreau ou gaine de protection), distribution.",["puissance","extérieur"],"1,5 à 300 mm²"],
+["AR2V / FR-N1X1X2 Alu","Câble aluminium 0,6/1 kV","Branchement et distribution, grosses sections, économique. Bornes alu spécifiques.",["puissance","extérieur"],"16 à 240 mm²"],
+["H1Z2Z2-K solaire","Cuivre étamé, double isolation sans halogène, 1,5 kV DC, UV","Liaisons de panneaux photovoltaïques en continu, extérieur permanent, résiste UV et ozone.",["étamé","extérieur","puissance"],"2,5 à 6 mm²"],
+["Câble marine étamé","Cuivre étamé multibrins fins, gaine PVC ou XLPE","Bateau, camping-car, fourgon, 12/24 V DC, milieux humides et salins. Évite l'oxydation et le vert-de-gris.",["étamé","souple","extérieur"],"0,5 à 70 mm²"],
+["Fil silicone","Silicone, très souple, 180 à 200 °C, cuivre nu ou étamé","Modélisme, batteries LiPo, impression 3D, électronique de puissance, zones chaudes.",["souple","étamé"],"0,2 à 16 mm²"],
+["H01N2-D soudage","Caoutchouc extra-souple, cuivre nu classe 6","Pinces de poste à souder, câbles de batterie et démarreur très forte intensité.",["souple","puissance"],"16 à 95 mm²"],
+["Câble moteur blindé","3 phases + PE symétriques, tresse cuivre, ex. type Ölflex Servo","Liaison variateur-moteur : limite les parasites CEM. Blindage relié aux deux extrémités sur 360°.",["blindé","puissance"],"1,5 à 50 mm²"],
+["LiYCY","Fils fins cuivre, gaine PVC, tresse cuivre","Signal analogique (4-20 mA, 0-10 V), capteurs, commandes en environnement parasité.",["blindé","signal","souple"],"0,14 à 1,5 mm²"],
+["LiYY / H05VV5-F","Multi-conducteurs numérotés, non blindé","Commande machine, signalisation, câblage TOR (tout ou rien) hors environnement parasité.",["signal","souple"],"0,5 à 2,5 mm²"],
+["Paire torsadée blindée","2 paires, impédance 120 Ω, blindage feuillard + drain","Bus RS485, Modbus, CAN, Profibus. Terminaison 120 Ω aux deux bouts.",["blindé","signal"],"AWG 22 à 24"],
+["Ethernet Cat5e/6/6A","U/UTP, F/UTP ou S/FTP, cuivre pur (éviter CCA)","Réseau 1/10 Gbit, PoE. Limite 90 m de câble fixe + 10 m de cordons. Blindé en milieu industriel.",["blindé","signal"],"AWG 23 à 24"],
+["Coaxial RG58 / RG6","Âme cuivre, diélectrique, tresse + feuillard","HF, antennes, radio, TV et vidéo (50 Ω ou 75 Ω). Rayon de courbure à respecter.",["blindé","signal"],"âme 0,8 à 1,6 mm"],
+["Câble haut-parleur","Cuivre OFC multibrins, 2 conducteurs","Liaison ampli-enceintes. 1,5 mm² jusqu'à 5 m en 8 Ω, 2,5 mm² au-delà ou en 4 Ω.",["souple","signal"],"1,5 à 4 mm²"],
+["Résistant au feu CR1 / C2","Câbles à tenue au feu, souvent sans halogène","Alarme incendie, désenfumage, éclairage de sécurité, circuits devant fonctionner pendant un incendie.",["puissance","signal"],"1 à 6 mm²"]
+];
+const AV={
+"H07V-U":"Pièces mobiles ou vibrantes (casse par fatigue), extérieur nu, enterré, passage direct dans un mur sans conduit, bords tranchants.",
+"H07V-R":"Mouvement répété, petits rayons de courbure en petites sections, extérieur exposé aux UV, enterré sans protection.",
+"H07V-K":"Pose directe enterrée, extérieur durable (PVC vieillit aux UV), zones chaudes au-delà de 70 °C, milieu huileux ou chimique.",
+"H05V-K / H05V2-K":"Réseau 230 V fixe (isolation 300/500 V seulement), forts courants, extérieur, câblage de bâtiment.",
+"H05VV-F":"Extérieur permanent, chantier, outils lourds, contact avec huile ou chaleur, rallonge enroulée sous forte charge, locaux humides.",
+"H07RN-F":"Pose fixe économique (surdimensionné), enterré sans fourreau, signaux bas niveau (non blindé), cuisson ou zones très chaudes.",
+"U-1000 R2V":"Mouvement, câblage d'armoire (rigide), 230 V intérieur léger (surdimensionné), pose en direct dans l'eau ou sur sol agressif sans protection.",
+"AR2V / FR-N1X1X2 Alu":"Sections inférieures à 16 mm², bornes cuivre standard (corrosion électrolytique), mouvement, circuits de faible puissance, raccordement sans cosse alu.",
+"H1Z2Z2-K solaire":"Réseau 230 V AC en bâtiment (hors usage prévu), câblage d'armoire, enterré sans fourreau, sections trop faibles pour le courant du string.",
+"Câble marine étamé":"Installation de bâtiment aux normes NF C 15-100, haute tension, passage en conduit de chantier, borniers à vis sans cosse sertie (brins fins).",
+"Fil silicone":"Extérieur exposé aux UV longs sans gaine, passage dans murs ou conduits, installation domestique, abrasion forte (gaine tendre), tensions élevées au-delà de la valeur marquée.",
+"H01N2-D soudage":"Distribution électrique courante, câblage d'armoire, tension supérieure à 100 V, usage à demeure comme alimentation de bâtiment.",
+"Câble moteur blindé":"Signaux analogiques bas niveau, bus de terrain, câblage domestique, liaison non blindée possible (surcoût inutile), blindage non repris sur 360°.",
+"LiYCY":"Alimentation de puissance, extérieur ou enterré, fortes températures, tensions secteur, environnement très mobile (fils fins fragiles).",
+"LiYY / H05VV5-F":"Environnement parasité (variateurs, moteurs), signaux analogiques sensibles, extérieur, enterré, courants de puissance.",
+"Paire torsadée blindée":"Alimentation de puissance, pose parallèle à des câbles de puissance sur longue distance, topologie en étoile sur RS485, blindage sans reprise à la terre.",
+"Ethernet Cat5e/6/6A":"Alimentation de puissance, longueurs au-delà de 100 m, pose enterrée sans câble extérieur, CCA pour PoE (échauffement), tracé collé à des câbles 230 V.",
+"Coaxial RG58 / RG6":"Données Ethernet, alimentation, rayon de courbure serré, usage en 50 Ω si l'appareil attend 75 Ω et inversement, raccords mal sertis.",
+"Câble haut-parleur":"Signal de ligne ou micro (non blindé), alimentation secteur, circuits 70/100 V en section trop fine, longue distance en faible section.",
+"Résistant au feu CR1 / C2":"Câblage courant sans exigence incendie (coût inutile), mélange avec câbles non homologués sur un même circuit de sécurité, supports de fixation non résistants au feu."
+};
+let tag="tous",chips=["tous","puissance","signal","étamé","blindé","souple","extérieur"];
+$("#chips").innerHTML=chips.map(c=>`<button data-t="${c}" class="${c===tag?"on":""}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;tag=b.dataset.t;document.querySelectorAll("#chips button").forEach(x=>x.classList.toggle("on",x===b));draw()};
+$("#q").oninput=draw;
+function draw(){
+ const q=$("#q").value.toLowerCase().trim();
+ const r=C.filter(c=>(tag==="tous"||c[3].includes(tag))&&(!q||(c.slice(0,3).join(" ")+" "+c[3].join(" ")).toLowerCase().includes(q)));
+ $("#list").innerHTML=r.length?r.map(c=>`<div class="card cab"><h3>${c[0]}</h3><div class="t">${c[1]}</div><p>${c[2]}</p><p class="avoid"><b>À éviter :</b> ${AV[c[0]]||""}</p>${c[3].map(t=>`<span class="tag">${t}</span>`).join("")}<span class="tag">${c[4]}</span></div>`).join(""):`<p class="note">Aucun câble ne correspond. Essayez un autre mot-clé.</p>`;
+}
+draw();
+
+// Tableau Iz
+$("#tab").innerHTML="<tr><th>mm²</th><th>C 2</th><th>C 3</th><th>B 2</th><th>B 3</th></tr>"+S.map(s=>`<tr><td>${s}</td><td>${iz(s,"C",2)}</td><td>${iz(s,"C",3)}</td><td>${iz(s,"B",2)}</td><td>${iz(s,"B",3)}</td></tr>`).join("")+`<tr><td colspan="5" class="note">C = à l'air / mur, B = sous conduit ; 2 ou 3 = conducteurs chargés. Sections sous 1,5 mm² : valeurs prudentes indicatives.</td></tr>`;
+
+// Navigation
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));
+ scrollTo(0,0);
+});
+$("#cos").disabled=true;
+const KEYS=["I","U","L","p","cos","m","pose"];
+try{const sv=JSON.parse(localStorage.getItem("cables")||"{}");
+ if(sv.typ){typ=sv.typ;document.querySelectorAll("#typ button").forEach(x=>x.classList.toggle("on",x.dataset.v===typ));$("#cos").disabled=typ==="dc"}
+ KEYS.forEach(k=>{if(sv[k]!==undefined)$("#"+k).value=sv[k]})}catch(e){}
+function save(){try{const o={typ};KEYS.forEach(k=>o[k]=$("#"+k).value);localStorage.setItem("cables",JSON.stringify(o))}catch(e){}}
+document.addEventListener("input",save);document.addEventListener("click",save);
+calc();
+</script>
+</body>
+</html>
